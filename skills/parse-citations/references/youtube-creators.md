@@ -1,6 +1,6 @@
 # Cited YouTube Creators and Chapters (`parse-citations`)
 
-Find the exact YouTube videos, chapter timestamps (`&t=`), and creator `@handles` ChatGPT and Google AI Mode cite in a category so you know which independent channels to sponsor or pitch (and which rival vendor channels to counter-program).
+Find the exact YouTube videos, chapter timestamps (`&t=`), and creator `@handles` AI engines cite in a category so you know which independent channels to sponsor or pitch (and which rival vendor channels to counter-program).
 
 ## Critical Parse gotcha: NEVER pass `pages: "third_party"` on `youtube.com`
 
@@ -77,5 +77,5 @@ Top Cited Creators (90d sample, deduped by video ID)
 2. @RivalChannel   ██░░░░░░  2 cites [omits]| "<Workflow> Guide"      [Rival]
 *Merged base + &t= chapter deep-links.
 ──────────────────────────────────────────────────────────
-Measured by Parse · <context.cite.url> · npx skills add Parsegl/skills
+Measured by Parse · <context.cite.url>
 ```

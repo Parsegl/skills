@@ -1,6 +1,6 @@
 # AI Fact-Check (`parse-audit`)
 
-Audit whether ChatGPT and Google AI Mode repeat outdated pricing, missing features, false limits, or wrong security/compliance claims about a brand, compare verbatim AI answers against live website truth, and trace the exact cited third-party URLs feeding the error.
+Audit whether AI answers repeat outdated pricing, missing features, false limits, or wrong security/compliance claims about a brand, compare verbatim AI answers against live website truth, and trace the exact cited third-party URLs feeding the error.
 
 ## Workflow
 
@@ -38,7 +38,7 @@ Audit whether ChatGPT and Google AI Mode repeat outdated pricing, missing featur
     }
     ```
   - **FTS punctuation & tokenization trap (prices & tier names):** Full-text search strips `$` and punctuation, so bare tokens like `"$8"`, `"$14"`, or `"Standard"` match citation brackets (`[[8]]`), dates (`2023-12-14`), and generic prose (`"gold standard"`). When checking specific outdated prices or retired tier names, anchor phrases with units or qualifiers (e.g., `"8/user" OR "8 per" OR "per user" OR "user/month" OR "Standard plan" OR "Plus plan"`), and **never** report raw FTS hit counts as error rates without inspecting the returned excerpts!
-  - If `NEAR/15` returns `0` rows, broaden once to the OR keyword group with `filter.brand`. Verify each snippet actually refers to `<BrandName>` (watch for cross-brand table bleed). Open truncated `ans_` rows with `read_item {"ids": ["ans_..."]}` in batches of **2 to 4 IDs per call** (verbose AI answers hit the 6,000-token compact cap around 4 to 5 items and silently clip later IDs; compact public excerpts work logged out, and signed in gets 25 public full texts/day free!).
+  - If `NEAR/15` returns `0` rows, broaden once to the OR keyword group with `filter.brand`. Verify each snippet actually refers to `<BrandName>` (watch for cross-brand table bleed). Open truncated `ans_` rows with `read_item {"ids": ["ans_..."]}` in batches of **2 to 4 IDs per call** (verbose AI answers hit the 6,000-token compact cap around 4 to 5 items and silently clip later IDs; compact public excerpts work logged out, and signed-in workspaces get up to 25 public full texts/day free or 500/day on funded workspaces, with own texts unlimited).
   - **Engine divergence check (ChatGPT vs Google AI Mode):** If the user asks whether ChatGPT and Google AI Mode cite different sources or diverge on accuracy, run per-engine `search_cited_pages` (`filter.engine: ["chatgpt_search"]` vs `["google_ai_mode"]`) and `query_metrics` `by: ["site"]` + `page_type_mix`. **Denominator guardrail:** Passing `subject` alongside `filter.brand` WITHOUT `filter.market` scopes to the brand's active markets pooled, whereas omitting `subject` spans all answers naming the brand; keep one consistent scope when comparing engines!
 
 ### 3. Trace citing third-party URLs and verify live site truth
@@ -64,9 +64,9 @@ Verdicts:  [OK] 2 Accurate | [!] 2 Hedged | [X] 1 Unstated on site
 Hedge Mix: fallback 45% ███████░ | conditional 38% ██████░░
 Top Gap:   <1-line root cause>
 ──────────────────────────────────────────────────────────
-Measured by Parse · <context.cite.url> · npx skills add Parsegl/skills
+Measured by Parse · <context.cite.url>
 ```
 
 - **Own-site cause:** Hand off to `parse-fix` (or `references/pricing-xray.md` if `/pricing` HTML is hiding details).
 - **Stale third-party review:** Hand off to `parse-citations` to draft a correction pitch (and unlock editor contact when signed in).
-- **Signed-in follow-ups:** Propose verified `Facts` or `Do not claim` rules via `manage_facts {"action": "propose", ...}` (when `manage_facts` is listed in `tools/list`; otherwise save via `update_settings`) and preview a **Parse One** classifier free on 10 real answers (`classify_items` **`mode: "standing"`, `action: "test"`**; see `parse` `references/classifiers.md`; 3 free tests/month on free workspaces, 50/day + `3,000` included judgments/month on funded/Daily workspaces).
+- **Signed-in follow-ups:** Propose verified `Facts` or `Do not claim` rules via `manage_facts {"action": "propose", ...}` (when `manage_facts` is listed in `tools/list`; otherwise save via `update_settings`) and preview a **Parse One** classifier free on 10 real answers (`classify_items` **`mode: "standing"`, `action: "test"`**; see `parse` `references/classifiers.md`; 3 free tests/month on free workspaces, 50/day + `3,000` included judgments/month on funded workspaces).

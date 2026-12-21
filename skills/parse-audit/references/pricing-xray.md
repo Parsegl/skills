@@ -1,6 +1,6 @@
 # Pricing Page AI Crawler X-Ray (`parse-audit`)
 
-Diagnose every dollar amount, plan tier, billing toggle, collapsed accordion, or Suspense chunk on `/pricing` that non-JS AI crawlers cannot read, compare against real ChatGPT and Google AI Mode pricing answers and near-miss data, and generate drop-in SSR HTML / JSON-LD fixes.
+Diagnose every dollar amount, plan tier, billing toggle, collapsed accordion, or Suspense chunk on `/pricing` that non-JS AI crawlers cannot read, compare against real AI pricing answers and near-miss data, and generate drop-in SSR HTML / JSON-LD fixes.
 
 ## Workflow
 
@@ -17,7 +17,7 @@ Diagnose every dollar amount, plan tier, billing toggle, collapsed accordion, or
   }
   ```
   _(Signed in: raise `limit` to `25` and pass `include: ["sampleQuestions", "retrievedByNames"]`.)_ Report `page.total` when present. If `/pricing` is absent from a logged-out top 5 while `page.total > 5`, note honestly that it may sit in the remaining `page.total - 5` rows.
-- **Check what ChatGPT and Google AI Mode actually quote about pricing:**
+- **Check what AI answers actually quote about pricing:**
   ```json search_answers
   {
     "filter": {
@@ -59,7 +59,7 @@ AI Pricing Page X-Ray: <domain>/pricing
 [WARN] Homepage & JSON-LD anchor  Cited on /, 0 visible "$" figures; 0 Offer JSON-LD
 ──────────────────────────────────────────────────────────
 Bottom line: <1-line concrete leak>
-Measured by Parse · <context.cite.url> · npx skills add Parsegl/skills
+Measured by Parse · <context.cite.url>
 ```
 
 Provide: (1) What AI quotes vs what crawlers see, (2) Exact technical blind spots with element/byte evidence, (3) A drop-in semantic HTML/Markdown pricing table + JSON-LD snippet (verified strictly against live site data; mark unconfirmed rates `[to confirm: ...]`).

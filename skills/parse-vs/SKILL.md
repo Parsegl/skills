@@ -1,11 +1,11 @@
 ---
 name: parse-vs
-description: Compare your brand head-to-head against a competitor in ChatGPT and Google AI Mode (why AI picks the rival, rival weaknesses and hedges, verbatim excerpts, and missed guides); outputs a 1-page AE sales battlecard or a grounded X vs Y webpage blueprint.
+description: Compare your brand head-to-head against a competitor in AI answers (why AI picks the rival, rival weaknesses and hedges, verbatim excerpts, and missed guides); outputs a 1-page AE sales battlecard or a grounded X vs Y webpage blueprint.
 ---
 
 # Parse Vs: Competitor teardown, AE battlecard, and `X vs Y` builder
 
-Diagnose why ChatGPT and Google AI Mode recommend a competitor over your brand, surface exact rival reservations and hedges, and deliver either a **1-page AE sales battlecard** (objection counters + discovery landmines) or a **grounded `X vs Y` comparison page blueprint** (or both).
+Diagnose why AI answers recommend a competitor over your brand, surface exact rival reservations and hedges, and deliver either a **1-page AE sales battlecard** (objection counters + discovery landmines) or a **grounded `X vs Y` comparison page blueprint** (or both).
 
 ## Detect mode and output format once
 
@@ -28,7 +28,7 @@ Diagnose why ChatGPT and Google AI Mode recommend a competitor over your brand, 
 ### 2. Pull apples-to-apples standing, topic gaps, and both brands' vulnerabilities
 
 - **Engine-specific requests:** If the user asked specifically about ChatGPT or Google AI Mode (e.g., "what buyers read in ChatGPT"), include `"engine": ["chatgpt_search"]` (or `"google_ai_mode"`) inside `filter` on `descriptor_words`/`hedge_mix` and `search_answers` (as well as `"engine"` in `by` on standing) so every stat and excerpt reflects the requested engine!
-- **Signed in (1 batched `query_metrics` call):** Combine head-to-head standing (`by: ["brand"]` or `["brand", "engine"]`, `brands: ["<my_id>", "<rival_id>"]`, `measures: ["share_named", "share_recommended", "answers"]`), segment topic gaps (`by: ["brand", "topic"]`, `filter.topic: [...]`), `<rival>`'s `descriptor_words` & `hedge_mix`, and `<your-brand>`'s `descriptor_words` & `hedge_mix` in one batch (`shared` + `queries[]`; omit `history` inside batch calls, as Parse enforces `history: "free"` automatically).
+- **Signed in (1 batched `query_metrics` call):** Combine head-to-head standing (`by: ["brand"]` or `["brand", "engine"]`, `brands: ["<my_id>", "<rival_id>"]`, `measures: ["share_named", "share_recommended", "answers"]`), segment topic gaps (`by: ["brand", "topic"]`, `filter.topic: [...]`), `<rival>`'s `descriptor_words` & `hedge_mix`, and `<your-brand>`'s `descriptor_words` & `hedge_mix` in one batch (`shared` + `queries[]`; omit `history` inside batch calls).
 - **Logged out (3 to 4 focused calls):**
   1. Head-to-head standing (when both share a measured market):
      ```json query_metrics
@@ -110,7 +110,7 @@ Recommended: <Rival> ██████████░░░░░░  60% | <Br
 Against you:   <top 2–3 reservations>
 Against rival: <top 2–3 weaknesses / hedge wedge>
 ──────────────────────────────────────────────────────────
-Measured by Parse · <context.cite.url> · npx skills add Parsegl/skills
+Measured by Parse · <context.cite.url>
 ```
 
 - **AE Battlecard sections:** (1) Objections prospects hear about you + grounded 2-sentence rebuttals (mark unconfirmed proof `[to confirm: ...]`), (2) Rival weaknesses turned into neutral discovery landmines, (3) 2–3 verbatim AI excerpts with engine/date, (4) Honest 2-bullet "When `<Rival>` actually fits better" credibility boundary.
