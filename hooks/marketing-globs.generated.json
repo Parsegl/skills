@@ -1,0 +1,11 @@
+[
+  "**/robots.txt",
+  "**/llms*.txt",
+  "**/content/**",
+  "**/blog/**",
+  "**/docs/**",
+  "**/*compare*",
+  "**/*pricing*",
+  "**/*landing*",
+  "**/marketing/**"
+]

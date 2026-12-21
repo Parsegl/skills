@@ -1,0 +1,8 @@
+{
+  "name": "parse-agent",
+  "version": "0.5.0",
+  "description": "Parse for agents: MCP tools, 5 core skills (parse, parse-audit, parse-fix, parse-citations, parse-vs) with 8 focused reference playbooks, and lightweight marketing-only hooks for AI visibility across Google AI Mode, ChatGPT, Perplexity, Gemini, and Claude at agent.parse.gl.",
+  "author": { "name": "Parse", "url": "https://parse.gl" },
+  "homepage": "https://agent.parse.gl",
+  "hooks": "./hooks/hooks.json"
+}

@@ -7,8 +7,8 @@ Turn any plain-English positioning, pricing, or objection question about how AI 
 - **Signed-in free workspace (`$0`) or `$2` starter credit only (`paidOnRecord: false`):**
   - Free 10-unit test bench (`mode: "standing"`, `action: "test"`): up to **3 test runs a UTC month** (`$0`).
   - One-shot rubric runs (`mode: "once"`): available from credits at `$0.005` per unit once any included pool is exhausted (live billing rate is `$0.005`/unit even if an older client schema hint shows `$0.002`; always quote first with `"quote": true`). Hard cap: **5,000 units per one-shot run** (`query_too_broad` above 5,000).
-  - Standing daily classifiers (`mode: "standing"`, `action: "create"`) and the `3,000`/month included judgments pool **require a funded credit top-up (`$20+`) or an active Daily-tracked brand** (starter credit alone is not eligible).
-- **Funded (`$20+`) or Daily workspace:** Up to **50 free test runs/day**, up to **50 active standing classifiers**, and **`3,000` included judgments a UTC month** across standing classifiers, backfills, one-shot runs, and fact-checks (`$0.005` per unit after).
+  - Standing daily classifiers (`mode: "standing"`, `action: "create"`) and the `3,000`/month included judgments pool **require a funded workspace (`$20+` prepaid credits)** (starter credit alone is not eligible).
+- **Funded workspace (`$20+` prepaid credits):** Up to **50 free test runs/day**, up to **50 active standing classifiers**, and **`3,000` included judgments a UTC month** across standing classifiers, backfills, one-shot runs, and fact-checks (`$0.005` per unit after). Reading archive history (`>90d`) before judging carries `$0` per-answer read cost.
 
 ## Workflow
 
@@ -63,7 +63,7 @@ Inspect all 10 labeled items, confidence scores, and highlighted quotes (`untrus
 ### 3. Quote and run: standing classifier vs. one-shot 90-day audit
 
 - **One-shot 90-day run (`mode: "once"`, ideal for a quick bounded audit):** Always quote first (`"quote": true`). Remember `mode: "once"` has a **hard 5,000-unit cap** (`query_too_broad` on high-volume brands; note `check_brand.data.coverage.totalAnswersNaming` counts company-wide mentions while `brand.answers90d` counts standalone product mentions). For high-volume brands (`> 5,000` answers in 90d), narrow `target.filter` with a `NEAR/15` keyword filter (e.g. pricing terms) so `mode: "once"` stays focused and cheap, OR use a standing classifier + `action: "backfill"` below.
-- **Create a standing classifier with `classify_items`** (`create` supports `backfill: "28d"` or `"none"` only; funded/Daily workspaces):
+- **Create a standing classifier with `classify_items`** (`create` supports `backfill: "28d"` or `"none"` only; funded workspaces):
   - **Budget check on `compareRivals`:** Setting `"compareRivals": true` scores up to 4 top rivals on the exact same question (multiplying unit volume by up to 5x). Check remaining monthly budget from `get_account` first, and default to `compareRivals: false` on high-volume brands unless the user specifically wants a rival matrix and budget fits!
   ```json classify_items
   {

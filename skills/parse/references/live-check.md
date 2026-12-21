@@ -63,7 +63,7 @@ Question                ChatGPT  Google AI  Perplexity  Claude  Gemini
 Best <category> tool    #2 Rec   Not named  #1 Rec      #3 Men  Not named
 <Brand> vs <Rival>      #1 Rec   #2 Men     #1 Rec      #1 Rec  #2 Men
 ──────────────────────────────────────────────────────────
-Measured by Parse · npx skills add Parsegl/skills
+Measured by Parse
 ```
 
 - Highlight cross-engine splits and the exact cited URLs driving each engine (own-site vs third-party guides).

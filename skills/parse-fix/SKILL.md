@@ -16,7 +16,7 @@ Fix the pages you own so AI crawlers can read them, buyer answers cite them, and
 
 ### 1. Pull Facts, open Blockers, and own-site citation funnel
 
-- **Signed in:** Call `get_brief` once (if not yet called this session) to inspect `Facts` (`Verified` and `Do not claim`), open Blockers (`crawler_blocked`, `broken_own_page`, `outdated_own_page`, `fact_contradicted`), and `memory.deadEnds`. Then run one batched `query_metrics` call (`shared` + `queries[]`; omit `history` inside batch calls, as Parse forces `history: "free"` automatically) for `causal_funnel`, `own_site_citations`, `search_reach`, `memory_gap`, and weak topics (`by: ["topic"]`, `measures: ["share_named", "share_recommended"]`).
+- **Signed in:** Call `get_brief` once (if not yet called this session) to inspect `Facts` (`Verified` and `Do not claim`), open Blockers (`crawler_blocked`, `broken_own_page`, `outdated_own_page`, `fact_contradicted`), and `memory.deadEnds`. Then run one batched `query_metrics` call (`shared` + `queries[]`; omit `history` inside batch calls) for `causal_funnel`, `own_site_citations`, `search_reach`, `memory_gap`, and weak topics (`by: ["topic"]`, `measures: ["share_named", "share_recommended"]`).
 - **Logged out:** Call `check_brand {"subject": "<domain>"}` to get `brd_id`, canonical host `<domain>`, `<brand-slug>` (`context.publicPage.url` or `context.cite.url`), `data.markets[0..2]`, and `data.issues[]` (note: `own_page_proof_gap` / `retrieved_uncited` items in `check_brand.data.issues` reflect **brand-wide** 90-day counts, which can be slightly higher than single-market `near_misses` below; label both scopes clearly!). Then call:
   ```json query_metrics
   {
@@ -74,24 +74,25 @@ Own Site Cited:  ███░░░░░░░░░░░░░  15.1%
 Near Misses:     <page.total> own-site URLs retrieved -> 0 citations (90d)
 #1 Near Miss:    <path> (<N> retrievals -> 0 citations)
 ──────────────────────────────────────────────────────────
-Measured by Parse · <context.cite.url> · npx skills add Parsegl/skills
+Measured by Parse · <context.cite.url>
 ```
 
-### 4. Verify locally and close the loop into Proof
+### 4. Coordinate in Opportunities, verify locally, and close the loop into Proof
 
 - **Before deploy (in a repo):** Run `npx -y @parse-gl/cli facts check <file> --brand <domain>` (if plugin hooks did not already check the edit) and `npx -y @parse-gl/cli ci --brand <domain>` (checks cited URLs, crawler rules, non-JS readability, and `Do not claim` rules; supports `--format sarif` in CI).
-- **Once live (signed in):** Verify and log atomically in one call:
-  ```json log_work
+- **Coordinate async in an Opportunity thread (signed in):** Open or reuse the linked Opportunity via `manage_opportunities` (`action: "open"` with `linkIssues: ["iss_..."]`), post drafts and notes with `action: "post"`, and pause cleanly with `pause: { kind: "decision" | "question", prompt, options, optionFacts }` when human approval or a Brand fact is needed (never auto-publish or invent unconfirmed product details).
+- **Once live (signed in):** Mark the Opportunity shipped and trigger the automatic Day-0 live page probe in one call (pass `expectedRevision` from `get`):
+  ```json manage_opportunities
   {
-    "issueId": "iss_...",
-    "kind": "site_fix",
+    "action": "mark_shipped",
+    "opportunityId": "itm_...",
+    "expectedRevision": 3,
     "target": "https://<domain>/<path>",
-    "status": "shipped",
-    "verify": true
+    "text": "Deployed updated pricing table and allowed OAI-SearchBot in robots.txt."
   }
   ```
-  (Use `kind: "page_written"` or `"page_edit"` with `status: "published"` for new or rewritten pages, or run `npx -y @parse-gl/cli verify <url> --issue iss_...`; use `status: "drafted"` while still editing.) Parse probes live HTML, checks `Do not claim` rules, and records `Live on page` or `checks_failed` immediately. Review stage timing with `list_work` or `npx -y @parse-gl/cli proof`.
-- **Tracking consent:** Only start a free citation watch (`track` on returned `pg_` ID) if the user asked; always ask before starting paid URL change checks (`$0.01`/check).
+  (You can preview verification first with `manage_issues {"action": "preview_verify", "issueId": "iss_...", "url": "https://<domain>/<path>"}`, or run `npx -y @parse-gl/cli verify <url> --issue iss_...` locally.) Parse probes the live page for `$0`, checks `Do not claim` rules, and schedules Day 7 and Day 14 Proof rechecks automatically. After fresh observations arrive, record the measured result with `manage_opportunities {"action": "outcome", "opportunityId": "itm_...", "expectedRevision": 4, "receiptIds": ["..."], "text": "..."}` and close once confirmed. (Use `log_work` only for standalone legacy work items outside Opportunities.)
+- **Tracking consent:** Only start a free citation watch (`track` on returned `pg_` ID) if the user asked; always ask before starting paid URL change checks (`$0.01`/check) or scheduled question tracking.
 
 ## Context-aware next steps
 

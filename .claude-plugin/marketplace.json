@@ -1,0 +1,17 @@
+{
+  "name": "parse",
+  "owner": {
+    "name": "Parse",
+    "url": "https://parse.gl"
+  },
+  "metadata": {
+    "description": "Parse AI visibility MCP server, workflow skills, and lightweight marketing hooks for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "parse-agent",
+      "source": "./",
+      "description": "Measure and grow how ChatGPT, Google AI Mode, Gemini, Claude, and Perplexity recommend your brand via Parse MCP and skills."
+    }
+  ]
+}

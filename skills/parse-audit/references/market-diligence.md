@@ -69,7 +69,7 @@ Focus on `descriptor_words.against` and `hedge_mix.kinds` (`risk_warning`, `infe
     ```
     Returns 28-day step movers (`runs.before`, `runs.after`), newly cited domains (`site:<domain>` + `pg_` IDs; exact URLs require `read_item` signed in), and `links` (co-occurrence, never proof of cause). **Honesty guardrail:** `view: "diff"` emits raw run counts without formal significance tests, so flag `below_floor` (`< 6` runs) and treat `< 10` runs as small-sample noise.
 - **Signed in:**
-  - To screen **all category & channel movers at once** at `$0`, run `query_metrics` with `"compare": "prior"`, **`"window": {"last": "28d"}`** (so `window + priorWindow` stays within 90 free days; valid `window.last` values are `"7d"`, `"28d"`, `"90d"`, `"365d"`, `"all"`), top-level **`"history": "free"`**, and `"limit": 20` (avoid `limit: 50`, which truncates at 6,000 tokens):
+  - To screen **all category & channel movers at once** at `$0`, run `query_metrics` with `"compare": "prior"`, **`"window": {"last": "28d"}`** (valid `window.last` values are `"7d"`, `"28d"`, `"90d"`, `"365d"`, `"all"`; the last 90 days are free on every account, and funded workspaces read full archive history at `$0`), and `"limit": 20` (avoid `limit: 50`, which truncates at 6,000 tokens):
     ```json query_metrics
     {
       "by": ["brand"],
@@ -78,13 +78,12 @@ Focus on `descriptor_words.against` and `hedge_mix.kinds` (`risk_warning`, `infe
       "filter": { "market": ["<mkt_...>"] },
       "window": { "last": "28d" },
       "compare": "prior",
-      "history": "free",
       "limit": 20
     }
     ```
     Run the same shape with `"by": ["site"]` and `"measures": ["share_citing", "answers"]` to catch shifting channels (e.g., G2 rising vs YouTube falling).
-  - Use **`"explain": "change"`** only on a **single-brand** follow-up (`subject: "<brd_...>"`, single share measure, `"compare": "prior"`, `"window": {"last": "28d"}`, `"history": "free"`) to separate real share moves from question-mix shifts. Open moved `pg_` IDs with `read_item` for exact URLs (or export full rankings via `export`).
-- **Fallback if `search_answers` `view: "diff"` returns `temporarily_unavailable` on broad topics:** Do not retry in a loop. Use `query_metrics` `by: ["brand"]` and `by: ["site"]` with `"compare": "prior"` + `"window": {"last": "28d"}` + `"history": "free"` (signed in), or `by: ["month"]` on top leaders (logged out).
+  - Use **`"explain": "change"`** only on a **single-brand** follow-up (`subject: "<brd_...>"`, single share measure, `"compare": "prior"`, `"window": {"last": "28d"}`) to separate real share moves from question-mix shifts. Open moved `pg_` IDs with `read_item` for exact URLs (or export full rankings via `export`).
+- **Fallback if `search_answers` `view: "diff"` returns `temporarily_unavailable` on broad topics:** Do not retry in a loop. Use `query_metrics` `by: ["brand"]` and `by: ["site"]` with `"compare": "prior"` + `"window": {"last": "28d"}` (signed in), or `by: ["month"]` on top leaders (logged out).
 
 ## Visual snapshot
 
@@ -100,7 +99,7 @@ Top 5 Mindshare (Mention / Rec, 1 block = 5%):
 3. Salesforce  ████░░░░░░░░░░░░░░░░  21% / 15%  (68% rec conv.)
 #1 Wedge: <top incumbent complaint> | Rising: <top 28d mover>
 ──────────────────────────────────────────────────────────
-Measured by Parse · <context.cite.url> · npx skills add Parsegl/skills
+Measured by Parse · <context.cite.url>
 ```
 
 - Render directly in chat by default; write `market-diligence-<slug>.md` when requested.
