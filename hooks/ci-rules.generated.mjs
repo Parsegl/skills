@@ -38,13 +38,21 @@ export const AGENT_DISCOVERY_RELS = ["mcp","agent-card","llms-txt","api-catalog"
  */
 const MAX_ROBOTS_RULES = 5_000;
 const MAX_ROBOTS_RULE_LENGTH = 2_048;
+/** `line.replace(/#.*$/, "")`: from the first `#` after the last line end the
+ * split left in the line. The pattern itself goes over the line again from
+ * every `#` when such an end stands behind them. */
+function withoutComment(line) {
+    const lastEnd = Math.max(line.lastIndexOf("\r"), line.lastIndexOf("\u2028"), line.lastIndexOf("\u2029"));
+    const at = line.indexOf("#", lastEnd + 1);
+    return at < 0 ? line : line.slice(0, at);
+}
 function parseRobots(text) {
     const groups = [];
     let current = null;
     let lastWasAgent = false;
     let totalRules = 0;
     text.split(/\r?\n/).forEach((rawLine, index) => {
-        const line = rawLine.replace(/#.*$/, "").trim();
+        const line = withoutComment(rawLine).trim();
         const match = /^([A-Za-z-]+)\s*:\s*(.*)$/.exec(line);
         if (!match)
             return;
@@ -87,43 +95,29 @@ function normalizedRobotsPath(value) {
         return /^[a-z0-9._~-]$/i.test(character) ? character : part.toUpperCase();
     });
 }
-/** Linear-memory, ReDoS-free RFC 9309 wildcard (`*`) and end-anchor (`$`) matcher. */
+/** RFC 9309's wildcard (`*`) and end anchor (`$`): each part between stars at
+ * its first place after the one before, the last at the end when anchored. */
 function ruleMatches(pattern, path) {
     const anchored = pattern.endsWith("$");
-    const body = anchored ? pattern.slice(0, -1) : pattern;
-    let pi = 0;
-    let si = 0;
-    let starIdx = -1;
-    let matchIdx = 0;
-    while (si < path.length) {
-        if (pi < body.length && body[pi] === "*") {
-            while (pi < body.length && body[pi] === "*")
-                pi++;
-            if (pi === body.length)
-                return true;
-            starIdx = pi;
-            matchIdx = si;
-        }
-        else if (pi < body.length && body[pi] === path[si]) {
-            pi++;
-            si++;
-        }
-        else if (starIdx !== -1) {
-            matchIdx++;
-            si = matchIdx;
-            pi = starIdx;
-        }
-        else {
-            break;
-        }
-        if (!anchored && pi === body.length)
-            return true;
-    }
-    while (pi < body.length && body[pi] === "*")
-        pi++;
-    if (pi < body.length)
+    const parts = (anchored ? pattern.slice(0, -1) : pattern).split("*");
+    const first = parts[0] ?? "";
+    if (parts.length === 1)
+        return anchored ? path === first : path.startsWith(first);
+    if (!path.startsWith(first))
         return false;
-    return anchored ? si === path.length : true;
+    let at = first.length;
+    const last = parts.length - 1;
+    for (let index = 1; index < last; index += 1) {
+        const part = parts[index] ?? "";
+        const found = path.indexOf(part, at);
+        if (found < 0)
+            return false;
+        at = found + part.length;
+    }
+    const end = parts[last] ?? "";
+    return anchored
+        ? path.length - end.length >= at && path.endsWith(end)
+        : path.indexOf(end, at) >= 0;
 }
 function groupsFor(groups, agent) {
     const token = agent.toLowerCase();
