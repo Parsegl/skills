@@ -433,25 +433,6 @@ function summarizeBrief(data) {
     : 0;
   const blockers = verifiedIssues > 0 ? verifiedIssues : issueItems;
 
-  let confirmNeeded = 0;
-  if (Number.isSafeInteger(data?.confirmCount)) {
-    confirmNeeded = data.confirmCount;
-  } else if (Array.isArray(data?.factsToConfirm)) {
-    confirmNeeded = data.factsToConfirm.length;
-  } else if (Array.isArray(data?.guardrails?.confirmNeeded)) {
-    confirmNeeded = data.guardrails.confirmNeeded.length;
-  } else if (Array.isArray(data?.facts)) {
-    confirmNeeded = data.facts.filter((f) =>
-      ["needs_review", "needs_confirm", "unconfirmed", "amber_dual_pricing"].includes(
-        String(f?.state ?? f?.status ?? "").toLowerCase(),
-      ),
-    ).length;
-  } else if (Array.isArray(data?.items)) {
-    confirmNeeded = data.items.filter(
-      (item) => item?.kind === "fact_confirm_needed",
-    ).length;
-  }
-
   let aiUpdated = 0;
   if (Array.isArray(data?.aiUpdatedReceipts)) {
     aiUpdated = data.aiUpdatedReceipts.length;
@@ -470,7 +451,7 @@ function summarizeBrief(data) {
     (data?.memory?.due?.length ?? 0) +
     (data?.memory?.resultsIn?.length ?? 0);
 
-  return { waitingForAgent, blockers, confirmNeeded, aiUpdated, unread };
+  return { waitingForAgent, blockers, aiUpdated, unread };
 }
 
 function formatSummaryMessage(summary) {
@@ -484,9 +465,6 @@ function formatSummaryMessage(summary) {
     parts.push(
       `${summary.blockers} open ${summary.blockers === 1 ? "Blocker" : "Blockers"}`,
     );
-  }
-  if (summary.confirmNeeded > 0) {
-    parts.push(`Confirm (${summary.confirmNeeded})`);
   }
   if (summary.aiUpdated > 0) {
     parts.push(

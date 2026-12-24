@@ -4,7 +4,7 @@ Generate a sharp, client-ready 1-page AI visibility brief and cold-email opener 
 
 ## Hard safety rule: ZERO workspace writes
 
-Even when signed in to an agency workspace, **NEVER call `get_brief`, `track`, `update_settings`, `manage_issues`, `manage_facts`, `manage_opportunities`, or `log_work`** for a prospect (do not pollute the workspace with unclosed prospects). Read-only data calls only!
+Even when signed in to an agency workspace, **NEVER call `get_brief`, `track`, `update_settings`, `manage_issues`, `manage_opportunities`, or `log_work`** for a prospect (do not pollute the workspace with unclosed prospects). Read-only data calls only!
 
 ## Workflow
 

@@ -7,7 +7,7 @@ Audit whether AI answers repeat outdated pricing, missing features, false limits
 ### 1. Choose focus and resolve brand
 
 - If the user named a focus (pricing, free tier, limits, `SOC 2`, `HIPAA`, `SSO`, open source, enterprise, old product name), run immediately. If only a domain was given, default to **Pricing & limits** (or ask 1 quick question if interactive).
-- Call `check_brand {"subject": "<domain>"}` (if signed in and working on the workspace's own brand, also call `get_brief`; if `manage_facts` is listed in `tools/list`, call `manage_facts {"action": "list", "brand": "<brd_...>"}` to compare against `Verified` and `Do not claim` `Facts`).
+- Call `check_brand {"subject": "<domain>"}` (if signed in and working on the workspace's own brand, also call `get_brief`; `check_brand.data.seenAs` then shows how AI sees it beside its rivals).
 - **If `thin` or `unseen`:** Inspect the live claim page (`/pricing`, `/security`, `/features`, homepage) directly (0 Parse calls when shell is available) for plain-HTML clarity, plus resolve 1 category incumbent to show common AI hedges in that market.
 
 ### 2. Pull AI hedges, negative descriptors, and verbatim claim excerpts
@@ -69,4 +69,4 @@ Measured by Parse · <context.cite.url>
 
 - **Own-site cause:** Hand off to `parse-fix` (or `references/pricing-xray.md` if `/pricing` HTML is hiding details).
 - **Stale third-party review:** Hand off to `parse-citations` to draft a correction pitch (and unlock editor contact when signed in).
-- **Signed-in follow-ups:** Propose verified `Facts` or `Do not claim` rules via `manage_facts {"action": "propose", ...}` (when `manage_facts` is listed in `tools/list`; otherwise save via `update_settings`) and preview a **Parse One** classifier free on 10 real answers (`classify_items` **`mode: "standing"`, `action: "test"`**; see `parse` `references/classifiers.md`; 3 free tests/month on free workspaces, 50/day + `3,000` included judgments/month on funded workspaces).
+- **Signed-in follow-ups:** If the brand's own description or audience is wrong, set it with `update_settings` (`brand`, `description`, `audience`) once the person agrees, and preview a **Parse One** classifier free on 10 real answers (`classify_items` **`mode: "standing"`, `action: "test"`**; see `parse` `references/classifiers.md`; 3 free tests/month on free workspaces, 50/day + `3,000` included judgments/month on funded workspaces).

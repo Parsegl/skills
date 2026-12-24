@@ -8,11 +8,11 @@ import {
   robotsRootBlocks,
 } from "./ci-rules.generated.mjs";
 import {
-  GUARDRAIL_CACHE_TTL_MS,
   hasPointerSync,
   inputSync,
+  LOCAL_RULES_FILE,
   output,
-  readBriefCacheSync,
+  readLocalRulesSync,
 } from "./context.mjs";
 
 export const AI_SEARCH_CRAWLERS = [
@@ -125,34 +125,31 @@ export function postEdit(event) {
     );
   }
 
-  const cached = readBriefCacheSync(cwd, { ttlMs: GUARDRAIL_CACHE_TTL_MS });
-  const doNotClaimRules = Array.isArray(cached?.anchor?.doNotClaim)
-    ? cached.anchor.doNotClaim
-    : [];
-  if (doNotClaimRules.length > 0) {
+  const rules = readLocalRulesSync(cwd);
+  if (rules !== null && rules.length > 0) {
     const fileText = readOptionalSync(fullPath);
     if (fileText !== null) {
-      const violations = checkTextAgainstDoNotClaim(
-        fileText,
-        doNotClaimRules,
-        relPath,
-      );
+      const violations = checkTextAgainstDoNotClaim(fileText, rules, relPath);
       if (violations.length === 0) return;
       const first = violations[0];
       const more =
         violations.length > 1 ? ` (+${violations.length - 1} more)` : "";
       return output(
         "PostToolUse",
-        `Parse blocker: ${relPath}:${first.line} violates Do not claim "${first.rule}"${more}. Fix before shipping.`,
+        `Parse blocker: ${relPath}:${first.line} says "${first.rule}", which ${LOCAL_RULES_FILE} keeps out${more}. Fix before shipping.`,
       );
     }
     return;
   }
 
   if (!claimOnce(id, "marketing")) return;
+  const unchecked =
+    rules === null
+      ? `there is no rules file, so this edit was not checked for phrases to keep out. List them as a JSON array in ${LOCAL_RULES_FILE}.`
+      : `${LOCAL_RULES_FILE} holds no rules, so this edit was not checked for phrases to keep out.`;
   return output(
     "PostToolUse",
-    'Parse reminder: check Do not claim facts with parse-gl facts check, then record published URLs with manage_opportunities (action: "mark_shipped") to track Shipped -> Live on page -> AI updated.',
+    `Parse reminder: ${unchecked} Record published URLs with manage_opportunities (action: "mark_shipped") to track Shipped -> Live on page -> AI updated.`,
   );
 }
 

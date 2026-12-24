@@ -12,19 +12,10 @@ export const POINTER_FILES = [
   "GEMINI.md",
 ];
 
-const DO_NOT_CLAIM_STATES = new Set([
-  "do_not_claim",
-  "not_offered",
-  "not_our_buyer",
-  "guardrail",
-  "rejected",
-]);
-
 // SessionStart refreshes the brief peek every 5 minutes so newly created
-// opportunities surface quickly, while post-edit guardrails and pre-compact
-// anchors remain valid across long sessions.
+// opportunities surface quickly, while pre-compact anchors remain valid across
+// long sessions.
 export const BRIEF_CACHE_TTL_MS = 5 * 60 * 1000;
-export const GUARDRAIL_CACHE_TTL_MS = 4 * 60 * 60 * 1000;
 export const COMPACT_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 export function hashText(text) {
@@ -37,7 +28,7 @@ export function briefCachePath(cwd, home = homedir()) {
 
 export function readBriefCacheSync(
   cwd,
-  { ttlMs = GUARDRAIL_CACHE_TTL_MS, home = homedir() } = {},
+  { ttlMs = BRIEF_CACHE_TTL_MS, home = homedir() } = {},
 ) {
   try {
     const raw = readFileSync(briefCachePath(cwd, home), "utf8");
@@ -60,45 +51,44 @@ function cleanText(value, maxChars = 160) {
     : trimmed;
 }
 
+/** The repository's own list of phrases to keep out. Parse sends none. */
+export const LOCAL_RULES_FILE = ".parse/rules.json";
+
+/** The phrases in that file. Null when there is no file, which is not the
+ * same as a file with none. */
+export function readLocalRulesSync(cwd) {
+  let raw;
+  try {
+    raw = readFileSync(join(cwd, LOCAL_RULES_FILE), "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT" || error.code === "ENOTDIR") return null;
+    throw error;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  const list = Array.isArray(parsed)
+    ? parsed
+    : (parsed?.rules ?? parsed?.do_not_claim ?? parsed?.doNotClaim);
+  return (Array.isArray(list) ? list : [])
+    .map((entry) =>
+      cleanText(
+        typeof entry === "string"
+          ? entry
+          : (entry?.statement ?? entry?.claim ?? entry?.text ?? ""),
+        300,
+      ),
+    )
+    .filter(Boolean);
+}
+
 /** Extracts a compact, deterministic session anchor from a `get_brief` reply
- * so `post-edit` (silent auto-checks) and `pre-compact` (context re-anchoring)
- * operate synchronously without extra network calls. */
+ * so `pre-compact` (context re-anchoring) operates synchronously without extra network calls. */
 export function extractSessionAnchor(data) {
   if (!data || typeof data !== "object") return null;
-  const doNotClaim = [];
-  const seenRules = new Set();
-  const addRule = (raw) => {
-    const text = cleanText(
-      typeof raw === "string"
-        ? raw
-        : (raw?.statement ?? raw?.claim ?? raw?.text ?? raw?.label ?? ""),
-      140,
-    );
-    if (!text) return;
-    const key = text.toLowerCase();
-    if (seenRules.has(key) || doNotClaim.length >= 20) return;
-    seenRules.add(key);
-    doNotClaim.push(text);
-  };
-
-  for (const item of data.guardrails?.do_not_claim ??
-    data.guardrails?.doNotClaim ??
-    []) {
-    addRule(item);
-  }
-  for (const item of data.do_not_claim ?? data.doNotClaim ?? []) {
-    addRule(item);
-  }
-  const rawFacts = Array.isArray(data.facts)
-    ? data.facts
-    : Array.isArray(data.facts?.rows)
-      ? data.facts.rows
-      : [];
-  for (const item of rawFacts) {
-    const state = String(item?.state ?? item?.status ?? "").toLowerCase();
-    if (DO_NOT_CLAIM_STATES.has(state)) addRule(item);
-  }
-
   const openBlockers = (
     Array.isArray(data.verifiedIssues) ? data.verifiedIssues : []
   )
@@ -139,7 +129,6 @@ export function extractSessionAnchor(data) {
   if (
     !brandName &&
     !brandId &&
-    doNotClaim.length === 0 &&
     openBlockers.length === 0 &&
     deadEnds.length === 0
   ) {
@@ -155,7 +144,6 @@ export function extractSessionAnchor(data) {
           },
         }
       : {}),
-    doNotClaim,
     openBlockers,
     deadEnds,
   };

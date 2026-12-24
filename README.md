@@ -12,7 +12,7 @@ npx @parse-gl/cli init --client claude-code
 
 ## Included skills (5 core skills + 8 reference playbooks)
 
-- **`parse`**: Core Parse operating manual across all 20 MCP tools, mode detection, tier rules, `Opportunities`, `Issues`, `Facts`, `Proof`, tracking, and CLI/SQL workflows.
+- **`parse`**: Core Parse operating manual across all 19 MCP tools, mode detection, tier rules, `Opportunities`, `Issues`, `Proof`, tracking, and CLI/SQL workflows.
   - `references/classifiers.md`: Build, preview (10 real answers), backfill, and chart custom Parse One positioning classifiers (`mode: "standing"`, including rival matrices).
   - `references/live-check.md`: Ask live buyer questions across ChatGPT, Google AI Mode, Perplexity, Claude, and Gemini (`ask_ai_engines` and `baseline`).
   - `references/agency-ops.md`: Multi-brand portfolio triage, brand-bound keys, Parquet `export` + `parse-gl sql`, and idempotent scheduled routines.
@@ -21,7 +21,7 @@ npx @parse-gl/cli init --client claude-code
   - `references/fact-check.md`: Audit what AI answers get wrong about pricing, limits, security, or features against your live site and trace citing sources.
   - `references/prospect-brief.md`: Zero-workspace-clutter agency and freelancer pre-call pitch brief with cold-email opener and SOW quick wins.
   - `references/market-diligence.md`: Founder and investor category diligence memo: concentration archetypes, company-level leaders, incumbent complaint wedges, and 60-day movers.
-- **`parse-fix`**: Fix your own site and copy: own-site near misses, grounded landing/comparison/pricing rewrites obeying `Verified` and `Do not claim` `Facts`, `robots.txt` and `llms.txt` checks, CLI `ci` verification, and `Shipped -> Live on page -> AI updated` `Proof`.
+- **`parse-fix`**: Fix your own site and copy: own-site near misses, grounded landing/comparison/pricing rewrites grounded in what is true, `robots.txt` and `llms.txt` checks, CLI `ci` verification, and `Shipped -> Live on page -> AI updated` `Proof`.
 - **`parse-citations`**: Map which domains and third-party channels (editorial, Reddit, YouTube, G2, GitHub) own AI citations in a category, surface actively edited gap listicles and community threads, and unlock verified editor emails (`$0.05` per newly unlocked email; contact forms, general inboxes, misses, and 90-day repeats are `$0`).
   - `references/youtube-creators.md`: Find exact cited YouTube videos, chapter timestamps (`&t=`), and creator `@handles` via oEmbed.
 - **`parse-vs`**: Head-to-head competitor teardown in AI answers: rival strengths, hedges, verbatim win excerpts, and missed third-party pages, shaped into either a 1-page AE sales battlecard or a grounded `X vs Y` comparison page blueprint.

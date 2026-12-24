@@ -8,7 +8,7 @@ Operate Parse across many client brands (agencies with `$0` per-client fees on o
   ```json get_brief
   { "view": "portfolio" }
   ```
-  Surfaces every tracked workspace brand with open Blocker counts, Worth checking items, open work counts, unconfirmed `Confirm (N)` facts, `AI updated` receipts, and 30-day spend.
+  Surfaces every tracked workspace brand with open Blocker counts, Worth checking items, open work counts, `AI updated` receipts, and 30-day spend.
 - **Cross-brand Opportunity queue (`manage_opportunities`):**
   ```json manage_opportunities
   { "action": "list", "tab": "needs_you" }

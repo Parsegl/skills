@@ -8,10 +8,10 @@ import {
   readBriefCacheSync,
 } from "./context.mjs";
 
-/** Deterministic PreCompact hook: re-anchors the brand's `Do not claim`
- * guardrails, active Blocker `iss_` IDs, and known dead ends directly from
- * the cached `get_brief` snapshot so long sessions never drop truth rules or
- * repeat failed outreach after chat compaction. Silent when no cache exists. */
+/** Deterministic PreCompact hook: re-anchors the active Blocker `iss_` IDs and
+ * known dead ends directly from the cached `get_brief` snapshot so long
+ * sessions never repeat failed outreach after chat compaction. Silent when no
+ * cache exists. */
 export function preCompact(event) {
   const cwd = resolve(event?.cwd ?? process.cwd());
   if (!hasPointerSync(cwd)) return;
@@ -29,11 +29,6 @@ export function preCompact(event) {
     brandLabel ? `[Parse context anchor: ${brandLabel}]` : "[Parse context anchor]",
   );
 
-  if (Array.isArray(anchor.doNotClaim) && anchor.doNotClaim.length > 0) {
-    lines.push(
-      `Do not claim: ${anchor.doNotClaim.slice(0, 8).map((r) => `"${r}"`).join("; ")}`,
-    );
-  }
   if (Array.isArray(anchor.openBlockers) && anchor.openBlockers.length > 0) {
     const items = anchor.openBlockers
       .slice(0, 5)

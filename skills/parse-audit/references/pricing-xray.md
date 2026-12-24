@@ -6,7 +6,7 @@ Diagnose every dollar amount, plan tier, billing toggle, collapsed accordion, or
 
 ### 1. Resolve brand and pull pricing near misses + observed AI quotes
 
-- Call `check_brand {"subject": "<domain>"}` (if signed in and working on the workspace's own brand, also call `get_brief` for `Facts`). Extract `brd_id`, `<slug>` (`context.publicPage.url` or `context.cite.url`), and `data.markets[0]`.
+- Call `check_brand {"subject": "<domain>"}` (if signed in and working on the workspace's own brand, also call `get_brief`). Extract `brd_id`, `<slug>` (`context.publicPage.url` or `context.cite.url`), and `data.markets[0]`.
   - **If `thin` or `unseen`:** Never dead-end: jump straight to Step 2 (full 6-point non-JS HTML X-ray), optionally resolving 1 category incumbent to benchmark winning pricing pages.
 - **Check if `/pricing` or parameterized pricing URLs are AI near misses:**
   ```json search_cited_pages

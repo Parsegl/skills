@@ -20,7 +20,7 @@ If the user specifically asks which **YouTube videos or creators** AI cites (or 
 
 ### 1. Resolve brand, target market, and dead ends
 
-Call `check_brand {"subject": "<domain>"}` (if signed in and working on the workspace's own brand, call `get_brief` first to inspect `Facts`, open `third_party_page_gap` Issues, and `memory.deadEnds` so you skip outlets that already declined). Extract `brd_id`, `<brand-slug>` (`context.publicPage.url` or `context.cite.url`), and `data.markets[0..2]`.
+Call `check_brand {"subject": "<domain>"}` (if signed in and working on the workspace's own brand, call `get_brief` first to inspect open `third_party_page_gap` Issues and `memory.deadEnds` so you skip outlets that already declined). Extract `brd_id`, `<brand-slug>` (`context.publicPage.url` or `context.cite.url`), and `data.markets[0..2]`.
 
 - **Multi-market check:** If the brand already leads `markets[0]` (`> 50%` Mention rate), note lower-share secondary markets (`markets[1..2]`) as expansion targets (or pivot if `markets[0]` has thin community gaps).
 - **If `thin` or `unseen` (or given a category name):** Ask 1 quick question if category/rivals are unknown, resolve via `resolve_ids {"q": ["<category>", "<competitor>"], "kinds": ["market", "brand"]}` (max 5 in `q` logged out; no `match: "meaning"` logged out), or call `check_brand` on a category incumbent to anchor on `mkt_...`. Run the calls below on that market without `brandRule: "not_named"` (and omit `filter.brand` / `listsBrand` when `unseen`).
@@ -80,7 +80,7 @@ _(Raise `limit` to `15` signed in. Add `"country": ["<CC>"]` inside `filter` onl
 
 - **Critical gotcha (NEVER pass `"listsBrand": false` on `pages: "community"`):** Reddit and Quora frequently block scrapers (`observation.verdict: "access_denied"` or `"not_read"`), leaving `listsBrand` unjudged (`not_judged_for_brand`). Adding `"listsBrand": false` silently drops most cited Reddit/Quora threads! Rely on `"brandRule": "not_named"` instead (proving the AI answers citing the thread omitted your brand), and flag `access_denied` / `not_read` rows so the user checks existing comments before replying.
 - **Triage:** Drop off-language titles and non-buyer threads. Flag `observation.verdict` of `access_denied`, `not_read`, or `origin_down` (Parse may not have read all comments, so verify before replying). Flag known pre-2025 Reddit threads as **reference only: likely archived/locked**; when `observation.publishedAt` is absent (or live check is available), note **verify lock/archive status on live thread before posting**.
-- **Disclosure-first human replies only:** Never pass `fields: ["contact"]` on community threads. Draft concise, genuinely helpful starter replies for a human team member to post under their personal account with plain affiliation disclosure (`"Full disclosure: I work on <brand>."`), honest trade-offs, and only verified facts. **Never automate posting, voting, or account creation.**
+- **Disclosure-first human replies only:** Never pass `fields: ["contact"]` on community threads. Draft concise, genuinely helpful starter replies for a human team member to post under their personal account with plain affiliation disclosure (`"Full disclosure: I work on <brand>."`), honest trade-offs, and only what you have checked is true. **Never automate posting, voting, or account creation.**
 
 ### 5. Unlock verified editor emails and log work (signed in only)
 
@@ -89,7 +89,7 @@ _(Raise `limit` to `15` signed in. Add `"country": ["<CC>"]` inside `filter` onl
   { "ids": ["pg_..."], "fields": ["contact", "pitches"] }
   ```
   Each newly unlocked verified email (direct author or editorial email) costs `$0.05`; contact forms, general site inboxes, misses, and 90-day repeats are `$0` and never withheld. Mention any Parse pitch-hold advice once and let the user decide.
-- Ground pitch drafts strictly in `Verified` `Facts` and obey every `Do not claim` rule (mark unconfirmed details `[to confirm: <detail>]`). Never send outreach automatically.
+- State in pitch drafts only what you have checked is true (mark unconfirmed details `[to confirm: <detail>]`). Never send outreach automatically.
 - Log drafts (`kind: "pitch"` or `"listing"`, `target: "<page URL>"`, `status: "drafted"`), sends (`"sent"`), replies (`item: "itm_..."`, `"replied"`), and declines (`"declined"`) with `log_work`. Review outcomes with `list_work` or `npx -y @parse-gl/cli proof`.
 
 ## Visual output and context-aware next steps

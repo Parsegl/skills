@@ -180,9 +180,9 @@ export function robotsPathBlocks(robotsText, agents, paths) {
 }
 
 /**
- * Deterministic `Do not claim` guardrail checker shared across the worker
- * (`verify-issue.ts`), CLI (`parse-gl facts check` / `ci` / `verify`), and
- * Claude/editor plugin hooks (`post-edit.mjs`).
+ * Deterministic `Do not claim` checker of the CLI (`parse-gl facts check` /
+ * `ci` / `verify`) and the Claude/editor plugin hooks (`post-edit.mjs`), over
+ * the rules in a local file.
  *
  * Pure TypeScript with zero Node built-in imports so `npm run docs:skill`
  * can transpile it cleanly into `ci-rules.generated.mjs` for both `cli-npm`
