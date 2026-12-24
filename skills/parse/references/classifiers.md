@@ -21,7 +21,7 @@ Turn any plain-English positioning, pricing, or objection question about how AI 
   ```
 - Confirm three design fields (infer crisp defaults if the user already stated the goal):
   - `targetKind`: `"answer"` (default) or `"page"` (singular).
-  - `scopeKind`: `"brand_mentions"` (default), `"brand_markets"`, or `"workspace_brands"`.
+  - `scopeKind`: `"brand_mentions"` (default), `"brand_markets"`, `"workspace_brands"`, or `"prompt_group"` with `group` (a `top_saved_` id): every answer to the prompts tracked in that group, whether or not it names the brand. Use it to learn what AI praises the winners for when it never names yours. It reads answers only, without `compareRivals`.
   - `question` (use `{brand}` as placeholder; explicitly instruct `"Looking ONLY at {brand}'s own section/row, not rivals..."` to prevent multi-tool table bleed) and 2 to 8 mutually exclusive `labels`.
   - **Use `{ name, definition }` label objects (`definition` <= 140 chars each!)** instead of bare label strings whenever concrete boundaries matter (like current vs outdated pricing or specific compliance claims). Adding explicit definitions with concrete numbers/examples raises Parse One calibration confidence dramatically and cuts false positives. Keep `allowUnclear: true` so answers that omit the topic abstain cleanly as `"Unclear"` (`__idk__`).
 

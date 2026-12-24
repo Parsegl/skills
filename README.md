@@ -12,7 +12,7 @@ npx @parse-gl/cli init --client claude-code
 
 ## Included skills (5 core skills + 8 reference playbooks)
 
-- **`parse`**: Core Parse operating manual across all 19 MCP tools, mode detection, tier rules, `Opportunities`, `Issues`, `Facts`, `Proof`, tracking, and CLI/SQL workflows.
+- **`parse`**: Core Parse operating manual across all 20 MCP tools, mode detection, tier rules, `Opportunities`, `Issues`, `Facts`, `Proof`, tracking, and CLI/SQL workflows.
   - `references/classifiers.md`: Build, preview (10 real answers), backfill, and chart custom Parse One positioning classifiers (`mode: "standing"`, including rival matrices).
   - `references/live-check.md`: Ask live buyer questions across ChatGPT, Google AI Mode, Perplexity, Claude, and Gemini (`ask_ai_engines` and `baseline`).
   - `references/agency-ops.md`: Multi-brand portfolio triage, brand-bound keys, Parquet `export` + `parse-gl sql`, and idempotent scheduled routines.
